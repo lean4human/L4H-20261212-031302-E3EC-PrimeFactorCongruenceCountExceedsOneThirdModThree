@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At an integer cutoff the endpoint can contribute. At a fractional cutoff the filter uses the floor and the bound still uses the original real cutoff.",
+      "clause": "modulo-three-inequality",
+      "conclusion": "The cardinality is cast to a real number. The strict inequality places one third of the cutoff below the cardinality, as in the paper.",
+      "definitions": "The filter counts exactly the positive indices up to the cutoff whose difference from their prime factor total is divisible by three.",
+      "dependencies": "The target uses the Mathlib floor and finite set operations with a real cardinality cast. It states the inequality directly.",
+      "hypotheses": "The threshold table assigns sixty-two to modulus three. The non-strict threshold comparison includes sixty-two itself.",
+      "nonvacuity": "The real cutoff sixty-two satisfies the threshold, and the universal claim obliges the same strict comparison there.",
+      "quantifiers": "Sun says for all cutoffs at least the listed threshold. Lean quantifies every real cutoff before imposing that threshold.",
+      "scope_and_credit": "Sun lists modulus three in the lower bound clause on printed page eight. The frozen target covers this individually stated case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is removed by the positivity filter. One is in the candidate range and fails the divisibility predicate because its difference is one.",
+      "clause": "counting-and-number-domains",
+      "conclusion": "Casting before subtraction gives the integer difference used by the congruence test. Casting the filtered cardinality to the reals makes the comparison use the original real cutoff divided by three.",
+      "definitions": "The prime factor list has an entry for each occurrence of a prime, so its length gives the multiplicity count. The list for one is empty.",
+      "dependencies": "Mathlib supplies the prime factor list, integer casts and integer divisibility. The final cast places the cardinality in the real comparison.",
+      "hypotheses": "The cutoff is at least sixty-two, so the natural floor is the usual nonnegative floor. The positivity filter restricts the range to the positive integers tested in the paper.",
+      "nonvacuity": "At the allowed cutoff sixty-two the index seven has one prime factor and its difference of six is divisible by three.",
+      "quantifiers": "The definitions describe every positive integer eligible for counting at each universally quantified real cutoff.",
+      "scope_and_credit": "Sun defines the multiplicity count in his abstract on printed page one. The empty factorization of one fixes its value at zero, and the inequality is the conjecture on printed page eight.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8b8cfef3db2330468cdfb2ba32a30c7fc8aa715220b648f7e9b4c2689f42f716",
+  "repository": "lean4human/L4H-20261212-031302-E3EC-PrimeFactorCongruenceCountExceedsOneThirdModThree",
+  "reviewer_operation": "site-review-iFQrD-svx7DLVptbUCkMc2HUGyprp7Cl5ZpSAcxVF0E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The abstract defines the total prime factor count with multiplicity. On printed page eight the strict lower bound clause of Conjecture One dot Two explicitly includes modulus three and its threshold table assigns sixty-two. The frozen statement preserves every real cutoff from that threshold onward, the full range of positive indices at most the cutoff, the integer divisibility condition and the strict comparison with one third of the cutoff. The frozen definitions specify the count at one and the number domains. This covers the complete modulus three assertion. Sun introduces it as a conjecture based on computations. The nearby theorem concerns parity, and the separate remark concerns sign changes at modulus nineteen.",
+  "source_digest": "1873c922c33b7816f587d13fe68a77122b27841718e71caf874efb235ebd8d39",
+  "target_id": "proposition"
+}

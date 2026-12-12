@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the following strict inequality hold for every real number $x\\ge 62$?\n\n$$\n\\#\\bigl\\{j\\in\\mathbb{Z}_{>0}\\mathrel{:}j\\le x,\\ 3\\mid\\bigl(j-\\Omega(j)\\bigr)\\bigr\\}>\\frac{x}{3}.\n$$",
+      "id": "modulo-three-inequality",
+      "lean_fragment": "  ∀ x : ℝ, 62 ≤ x →\n    x / 3 <\n      ((Finset.filter\n        (fun j : ℕ => 0 < j ∧ (3 : ℤ) ∣ (j : ℤ) - (j.primeFactorsList.length : ℤ))\n        (Finset.range (Nat.floor x + 1))).card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $j$, $\\Omega(j)$ is the total number of its prime factors counted with multiplicity, with $\\Omega(1)=0$. Divisibility is in $\\mathbb Z$, and the bound $x/3$ is a real number.",
+      "id": "counting-and-number-domains",
+      "lean_fragment": "    x / 3 <\n      ((Finset.filter\n        (fun j : ℕ => 0 < j ∧ (3 : ℤ) ∣ (j : ℤ) - (j.primeFactorsList.length : ℤ))\n        (Finset.range (Nat.floor x + 1))).card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d5e91ba109b574d5af439682e1d576ab428e232f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the count as a finite set cardinality and compares it with one third of the original real cutoff. The natural floor determines membership in the finite set.",
+      "credit": "Zhi-Wei Sun stated this conjecture for modulus three on printed page eight of the thirteenth arXiv version. The paper attributes the conjecture to computations and gives the prime factor convention in its abstract.",
+      "motivation": "Sun asks whether every real cutoff at least sixty-two has a count strictly greater than one third of the cutoff. The count includes positive integers up to that cutoff that are congruent modulo three to their total number of prime factors counted with multiplicity.",
+      "statement": "Does the following strict inequality hold for every real number $x\\ge 62$?\n\n$$\n\\#\\bigl\\{j\\in\\mathbb{Z}_{>0}\\mathrel{:}j\\le x,\\ 3\\mid\\bigl(j-\\Omega(j)\\bigr)\\bigr\\}>\\frac{x}{3}.\n$$",
+      "title": "Sun’s conjecture on the modulo three count of integers matching their prime-factor totals"
+    },
+    "zh": {
+      "contribution": "Lean 用有限集合的基数表示计数，并将其与原实数截点的三分之一作严格比较。截点向下取整所得的自然数用于确定有限集合的取值范围。",
+      "credit": "孙智伟在论文第十三版印刷页第八页提出猜想一点二的模三项。论文说明猜想依据计算提出，并在摘要中给出素因子计数的约定。",
+      "motivation": "孙智伟询问，对每个不小于六十二的实数截点，不超过截点且与其素因子总数模三同余的正整数个数，是否严格大于截点的三分之一。素因子总数按重数计算。",
+      "statement": "对每个实数 $x\\ge 62$，下列严格不等式是否成立？\n\n$$\n\\#\\bigl\\{j\\in\\mathbb{Z}_{>0}\\mathrel{:}j\\le x,\\ 3\\mid\\bigl(j-\\Omega(j)\\bigr)\\bigr\\}>\\frac{x}{3}.\n$$",
+      "title": "孙智伟关于正整数与其素因子总数模三同余计数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031302-E3EC-PrimeFactorCongruenceCountExceedsOneThirdModThree",
+  "review_scope": {
+    "boundary_cases": "The cutoff sixty-two is allowed. At integer cutoffs the endpoint is eligible for the divisibility test. At fractional cutoffs the floor determines membership and the comparison uses the original real cutoff. The index one has zero prime factors and fails the congruence.",
+    "correspondence": {
+      "conclusion": "The count must be strictly greater than one third of the cutoff.",
+      "correspondence": "The natural floor restricts membership in the counting set. The cardinality is converted to a real number for the strict comparison, with the bound on the left.",
+      "definitions": "For each positive integer the number of prime factors is counted with multiplicity, and one has an empty prime factor list. Congruence is expressed by divisibility of the integer difference.",
+      "hypotheses": "The cutoff is any real number at least sixty-two. Counted positive integers may equal the cutoff.",
+      "reviewer": "site-review-iFQrD-svx7DLVptbUCkMc2HUGyprp7Cl5ZpSAcxVF0E",
+      "scope": "This is precisely the modulus three assertion stated by Sun and separable from the other modulus cases on the same page.",
+      "source_statement": "On printed page eight, Sun explicitly gives modulus three in the strict lower bound part of Conjecture One dot Two and assigns it threshold sixty-two."
+    },
+    "dependencies": "The target imports Mathlib and uses a finite range, a filter, the prime factor list with multiplicity, integer divisibility and real arithmetic.",
+    "domains": "The cutoff and comparison are real. Counted indices are positive natural numbers. The difference and divisibility relation are integral.",
+    "nonvacuity": "The cutoff sixty-two satisfies the hypothesis. The prime seven is counted there because its prime factor total is one and the integer difference is six.",
+    "preparer": "site-publication-d5e91ba109b574d5af439682e1d576ab428e232f",
+    "reviewer": "site-review-iFQrD-svx7DLVptbUCkMc2HUGyprp7Cl5ZpSAcxVF0E",
+    "source_sha256": "1873c922c33b7816f587d13fe68a77122b27841718e71caf874efb235ebd8d39",
+    "target_digest": "e9eceba2ad48035254c8d7561d9c2225d4980280c384613730d5ad07e9cce1de"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Printed page 8, Conjecture One dot Two, the strict lower bound for modulus three and its threshold of sixty-two.",
+    "path": "README.md",
+    "prior_credit": "Sun proposed the inequality on the basis of computations. The conjecture paragraph gives no upper endpoint for the checks for modulus three.",
+    "revision": "d5e91ba109b574d5af439682e1d576ab428e232f",
+    "sha256": "1873c922c33b7816f587d13fe68a77122b27841718e71caf874efb235ebd8d39"
+  },
+  "source_digest": "1873c922c33b7816f587d13fe68a77122b27841718e71caf874efb235ebd8d39",
+  "sources": {
+    "README.md": {
+      "sha256": "1873c922c33b7816f587d13fe68a77122b27841718e71caf874efb235ebd8d39"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, 62 ≤ x →\n    x / 3 <\n      ((Finset.filter\n        (fun j : ℕ => 0 < j ∧ (3 : ℤ) ∣ (j : ℤ) - (j.primeFactorsList.length : ℤ))\n        (Finset.range (Nat.floor x + 1))).card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "e9eceba2ad48035254c8d7561d9c2225d4980280c384613730d5ad07e9cce1de"
+  },
+  "target_id": "proposition"
+}
