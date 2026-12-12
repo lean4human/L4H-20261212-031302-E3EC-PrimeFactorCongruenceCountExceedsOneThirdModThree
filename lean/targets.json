@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-031302-E3EC-PrimeFactorCongruenceCountExceedsOneThirdModThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the following strict inequality hold for every real number $x\\ge 62$?\n\n$$\n\\#\\bigl\\{j\\in\\mathbb{Z}_{>0}\\mathrel{:}j\\le x,\\ 3\\mid\\bigl(j-\\Omega(j)\\bigr)\\bigr\\}>\\frac{x}{3}.\n$$",
+          "title": "Sun’s conjecture on the modulo three count of integers matching their prime-factor totals",
+          "value": "This asks for a strict comparison with one third of the real cutoff for the count of positive integers congruent modulo three to their total number of prime factors counted with multiplicity."
+        },
+        "zh": {
+          "statement": "对每个实数 $x\\ge 62$，下列严格不等式是否成立？\n\n$$\n\\#\\bigl\\{j\\in\\mathbb{Z}_{>0}\\mathrel{:}j\\le x,\\ 3\\mid\\bigl(j-\\Omega(j)\\bigr)\\bigr\\}>\\frac{x}{3}.\n$$",
+          "title": "孙智伟关于正整数与其素因子总数模三同余计数的猜想",
+          "value": "本题比较两项的大小。一项是正整数中与其按重数计算的素因子总数模三同余的计数，另一项是实数截点的三分之一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Printed page 8, Conjecture One dot Two, the strict lower bound for modulus three and its threshold of sixty-two.",
+        "path": "README.md",
+        "prior_credit": "Sun proposed the inequality on the basis of computations. The conjecture paragraph gives no upper endpoint for the checks for modulus three.",
+        "revision": "d5e91ba109b574d5af439682e1d576ab428e232f",
+        "sha256": "1873c922c33b7816f587d13fe68a77122b27841718e71caf874efb235ebd8d39"
+      },
+      "state": "preparing",
+      "target_digest": "e9eceba2ad48035254c8d7561d9c2225d4980280c384613730d5ad07e9cce1de"
+    }
+  }
 }
