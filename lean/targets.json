@@ -24,6 +24,30 @@
           "value": "本题比较两项的大小。一项是正整数中与其按重数计算的素因子总数模三同余的计数，另一项是实数截点的三分之一。"
         }
       },
+      "review": {
+        "boundary_cases": "The cutoff sixty-two is allowed. At integer cutoffs the endpoint is eligible for the divisibility test. At fractional cutoffs the floor determines membership and the comparison uses the original real cutoff. The index one has zero prime factors and fails the congruence.",
+        "correspondence": {
+          "conclusion": "The count must be strictly greater than one third of the cutoff.",
+          "correspondence": "The natural floor restricts membership in the counting set. The cardinality is converted to a real number for the strict comparison, with the bound on the left.",
+          "definitions": "For each positive integer the number of prime factors is counted with multiplicity, and one has an empty prime factor list. Congruence is expressed by divisibility of the integer difference.",
+          "hypotheses": "The cutoff is any real number at least sixty-two. Counted positive integers may equal the cutoff.",
+          "reviewer": "site-review-iFQrD-svx7DLVptbUCkMc2HUGyprp7Cl5ZpSAcxVF0E",
+          "scope": "This is precisely the modulus three assertion stated by Sun and separable from the other modulus cases on the same page.",
+          "source_statement": "On printed page eight, Sun explicitly gives modulus three in the strict lower bound part of Conjecture One dot Two and assigns it threshold sixty-two."
+        },
+        "dependencies": "The target imports Mathlib and uses a finite range, a filter, the prime factor list with multiplicity, integer divisibility and real arithmetic.",
+        "domains": "The cutoff and comparison are real. Counted indices are positive natural numbers. The difference and divisibility relation are integral.",
+        "evidence": {
+          "audit_sha256": "a7aa09f3202c5e4cef4a0d38c4dc6f82f9f1072d27f671e0c3aa47087daf427d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8b8cfef3db2330468cdfb2ba32a30c7fc8aa715220b648f7e9b4c2689f42f716"
+        },
+        "nonvacuity": "The cutoff sixty-two satisfies the hypothesis. The prime seven is counted there because its prime factor total is one and the integer difference is six.",
+        "preparer": "site-publication-d5e91ba109b574d5af439682e1d576ab428e232f",
+        "reviewer": "site-review-iFQrD-svx7DLVptbUCkMc2HUGyprp7Cl5ZpSAcxVF0E",
+        "source_sha256": "1873c922c33b7816f587d13fe68a77122b27841718e71caf874efb235ebd8d39",
+        "target_digest": "e9eceba2ad48035254c8d7561d9c2225d4980280c384613730d5ad07e9cce1de"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "d5e91ba109b574d5af439682e1d576ab428e232f",
         "sha256": "1873c922c33b7816f587d13fe68a77122b27841718e71caf874efb235ebd8d39"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e9eceba2ad48035254c8d7561d9c2225d4980280c384613730d5ad07e9cce1de"
     }
   }
